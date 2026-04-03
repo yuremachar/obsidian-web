@@ -616,54 +616,13 @@
   .log-warn { color: var(--warn); }
   .log-sys { color: #7EB9FF; }
 
+  /* ─── MÓDULO QR CODE (INJETADO PARA MASCARAR COM O LAYOUT) ─── */
+  .qr-grid { display: flex; gap: 16px; margin-top: 10px; flex-wrap: wrap; }
+  .qr-card { background: var(--inset); border: 1px solid var(--border-hot); border-radius: 8px; padding: 16px; text-align: center; width: 220px; }
+  .qr-img { width: 180px; height: 180px; background: #fff; border-radius: 4px; margin: 10px auto; padding: 4px; }
+  .qr-status { font-family: var(--font-mono); font-size: 10px; color: var(--warn); margin-top: 8px; }
+
   /* ─── SWARM DASHBOARD ─── */
-  .swarm-nodes {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-top: 8px;
-    min-height: 42px;
-  }
-
-  .node-chip {
-    background: var(--inset);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 4px 12px;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    color: var(--text-dim);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    transition: all 0.3s;
-    animation: nodeIn 0.3s ease;
-  }
-
-  @keyframes nodeIn {
-    from { transform: scale(0.8); opacity: 0; }
-    to   { transform: scale(1);   opacity: 1; }
-  }
-
-  .node-chip.live {
-    border-color: var(--success);
-    color: var(--success);
-    background: rgba(46,204,113,0.06);
-    box-shadow: 0 0 10px rgba(46,204,113,0.15);
-  }
-
-  .node-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-    animation: nodePulse 1.5s infinite;
-  }
-
-  @keyframes nodePulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
   .nodes-empty {
     font-family: var(--font-mono);
     font-size: 11px;
@@ -895,7 +854,6 @@
 </head>
 <body>
 
-<!-- ========== LOGIN SCREEN ========== -->
 <div class="login-screen" id="loginScreen">
   <div class="login-gem">
     <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -933,10 +891,8 @@
   </div>
 </div>
 
-<!-- ========== MAIN APP ========== -->
 <div class="app" id="mainApp" style="display:none">
 
-  <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="sidebar-logo">
       <div class="logo-gem">
@@ -983,25 +939,20 @@
     </div>
   </aside>
 
-  <!-- MAIN -->
   <main class="main">
-    <!-- TOPBAR -->
     <div class="topbar">
       <div class="topbar-title" id="topTitle">CONSULTA CLÍNICA — MAILING_BASE</div>
       <div class="topbar-clock" id="clock">--:--:--</div>
     </div>
 
-    <!-- CONTENT -->
     <div class="content">
 
-      <!-- ==================== VIEW: NIO ==================== -->
       <div class="view active" id="viewNio">
 
         <div class="conn-banner" id="nioBanner">
           ⚠ Servidor desconectado — verifique o VPS e a API key
         </div>
 
-        <!-- SYNC + BADGES -->
         <div class="card hot">
           <div class="card-inner">
             <div class="badge-row">
@@ -1023,7 +974,6 @@
           </div>
         </div>
 
-        <!-- CONFIG -->
         <div class="card">
           <div class="card-inner">
             <div class="config-label">CONFIGURAÇÕES DE EXECUÇÃO</div>
@@ -1046,13 +996,11 @@
           </div>
         </div>
 
-        <!-- ACTION BUTTONS -->
         <div class="btn-row">
           <button class="btn btn-success" id="btnNioRun" onclick="startNio()" disabled>▶  EXECUTAR TRIAGEM</button>
           <button class="btn btn-danger" id="btnNioStop" onclick="stopNio()" disabled>◼  INTERROMPER</button>
         </div>
 
-        <!-- CONSOLE -->
         <div class="card" style="flex:1">
           <div class="card-header">
             <div class="card-header-text">◈ LOG DO SISTEMA</div>
@@ -1064,13 +1012,8 @@
           </div>
         </div>
 
-      </div><!-- /viewNio -->
+      </div><div class="view" id="viewWa">
 
-
-      <!-- ==================== VIEW: WA ==================== -->
-      <div class="view" id="viewWa">
-
-        <!-- SLIDER NAVEGADORES -->
         <div class="card">
           <div class="card-inner">
             <div class="config-label">ENXAME: NAVEGADORES SIMULTÂNEOS</div>
@@ -1081,11 +1024,10 @@
           </div>
         </div>
 
-        <!-- SWARM DASHBOARD -->
         <div class="card">
           <div class="card-inner">
-            <div class="config-label">STATUS DA REDE (AUTO-HEALING)</div>
-            <div class="swarm-nodes" id="swarmNodes">
+            <div class="config-label">AUTENTICAÇÃO & STATUS DA REDE (AUTO-HEALING)</div>
+            <div class="qr-grid" id="waQrGrid">
               <div class="nodes-empty">
                 <span class="vps-dot"></span>
                 Nenhum nó ativo na rede
@@ -1094,7 +1036,6 @@
           </div>
         </div>
 
-        <!-- DELAYS -->
         <div class="card">
           <div class="card-inner">
             <div class="config-label">COMPORTAMENTO HUMANO & DELAYS</div>
@@ -1129,14 +1070,12 @@
           </div>
         </div>
 
-        <!-- BUTTONS -->
         <div class="btn-row">
           <button class="btn btn-primary" id="btnWaStart" onclick="startWa()" style="height:46px">🚀  INICIAR SWARM</button>
           <button class="btn btn-ghost" id="btnGhost" onclick="toggleGhost()" style="height:46px">👻  MODO FANTASMA</button>
           <button class="btn btn-danger" id="btnWaStop" onclick="stopWa()" disabled>◼  DERRUBAR REDE</button>
         </div>
 
-        <!-- CONSOLE WA -->
         <div class="card" style="flex:1">
           <div class="card-header">
             <div class="card-header-text">◈ CONSOLE WA</div>
@@ -1151,13 +1090,8 @@
           </div>
         </div>
 
-      </div><!-- /viewWa -->
+      </div><div class="view" id="viewBc">
 
-
-      <!-- ==================== VIEW: BROADCAST ==================== -->
-      <div class="view" id="viewBc">
-
-        <!-- SYNC + BADGES -->
         <div class="card hot">
           <div class="card-inner">
             <div class="badge-row">
@@ -1178,7 +1112,18 @@
           </div>
         </div>
 
-        <!-- CONFIG -->
+        <div class="card">
+          <div class="card-inner">
+            <div class="config-label">AUTENTICAÇÃO DOS DISPARADORES</div>
+            <div class="qr-grid" id="bcQrGrid">
+              <div class="nodes-empty">
+                <span class="vps-dot"></span>
+                Nenhum disparador logado.
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="card">
           <div class="card-inner">
             <div class="config-label">CONFIGURAÇÕES DO MOTOR</div>
@@ -1210,13 +1155,11 @@
           </div>
         </div>
 
-        <!-- ACTION BUTTONS -->
         <div class="btn-row">
           <button class="btn btn-success" id="btnBcRun" onclick="startBc()" disabled>▶  INICIAR DISPARO SEGURO</button>
           <button class="btn btn-danger" id="btnBcStop" onclick="stopBc()" disabled>◼  PARAR DISPAROS</button>
         </div>
 
-        <!-- CONSOLE BC -->
         <div class="card" style="flex:1">
           <div class="card-header">
             <div class="card-header-text">◈ CONSOLE DE DISPAROS</div>
@@ -1228,19 +1171,12 @@
           </div>
         </div>
 
-      </div><!-- /viewBc -->
-
-    </div><!-- /content -->
-  </main>
-</div><!-- /app -->
-
-<!-- LOADING OVERLAY -->
-<div class="api-overlay" id="apiOverlay">
+      </div></div></main>
+</div><div class="api-overlay" id="apiOverlay">
   <div class="api-spinner"></div>
   <div class="api-msg" id="apiMsg">CONECTANDO AO SERVIDOR...</div>
 </div>
 
-<!-- TOAST CONTAINER -->
 <div class="toast-wrap" id="toastWrap"></div>
 
 <script>
@@ -1251,6 +1187,7 @@ let SERVER_URL = '';
 let ACCESS_KEY  = '';
 let pollInterval = null;
 let ghostMode    = false;
+let falhasDeConexao = 0; // Inteligência anti-piscada
 
 // ============================================================
 //  LOGIN
@@ -1282,6 +1219,7 @@ function doLogin() {
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('mainApp').style.display     = 'flex';
     document.getElementById('vpsIpText').textContent     = server;
+    falhasDeConexao = 0;
     setVpsStatus('online');
     startClock();
     startPolling();
@@ -1416,6 +1354,32 @@ function toggleSwitch(id) {
 }
 
 // ============================================================
+//  MÓDULOS DE RENDERIZAÇÃO E QR CODE
+// ============================================================
+function drawQrGrid(containerId, nodesDict) {
+  const cont = document.getElementById(containerId);
+  if(!nodesDict || Object.keys(nodesDict).length === 0) {
+    cont.innerHTML = '<div class="nodes-empty"><span class="vps-dot"></span>Nenhum nó ativo.</div>';
+    return;
+  }
+  
+  let html = '';
+  for(let [bot_id, state] of Object.entries(nodesDict)) {
+    html += `<div class="qr-card">
+               <div style="font-weight:bold;color:var(--text)">${bot_id}</div>
+               <div class="qr-status">${state.status || 'INICIANDO'}</div>`;
+    if(state.qr) {
+        html += `<img class="qr-img" src="data:image/png;base64,${state.qr}">`;
+    }
+    else if(state.status === 'CONECTADO') {
+        html += `<div style="font-size:20px;margin:20px 0;color:var(--success)">+${state.numero || 'Logado'}</div>`;
+    }
+    html += `</div>`;
+  }
+  cont.innerHTML = html;
+}
+
+// ============================================================
 //  NIO MODULE
 // ============================================================
 function syncNio() {
@@ -1502,7 +1466,7 @@ function stopWa() {
       document.getElementById('btnWaStart').disabled = false;
       document.getElementById('btnWaStop').disabled  = true;
       log('waConsole', '[SISTEMA] Rede derrubada.', 'log-warn');
-      renderSwarmNodes([]);
+      drawQrGrid('waQrGrid', {});
       toast('Rede encerrada');
     })
     .catch(err => toast('Erro: ' + err, 'error'));
@@ -1527,17 +1491,6 @@ function toggleGhost() {
       ghostMode = !ghostMode;
       toast('Servidor offline', 'error');
     });
-}
-
-function renderSwarmNodes(nodes) {
-  const wrap = document.getElementById('swarmNodes');
-  if (!nodes || nodes.length === 0) {
-    wrap.innerHTML = '<div class="nodes-empty"><span class="vps-dot"></span>Nenhum nó ativo na rede</div>';
-    return;
-  }
-  wrap.innerHTML = nodes.map(n =>
-    `<div class="node-chip live"><div class="node-dot"></div>${n.id}: +${n.numero}</div>`
-  ).join('');
 }
 
 // ============================================================
@@ -1604,6 +1557,7 @@ function startPolling() {
     fetch(`${SERVER_URL}/api/status`, { headers: { 'X-API-Key': ACCESS_KEY } })
       .then(r => r.ok ? r.json() : Promise.reject())
       .then(data => {
+        falhasDeConexao = 0;
         setVpsStatus('online');
 
         // NIO progress
@@ -1618,6 +1572,9 @@ function startPolling() {
           if (n.running) {
             document.getElementById('btnNioRun').disabled  = true;
             document.getElementById('btnNioStop').disabled = false;
+          } else {
+            document.getElementById('btnNioRun').disabled  = false;
+            document.getElementById('btnNioStop').disabled = true;
           }
           if (n.logs && n.logs.length) {
             n.logs.forEach(line => log('nioConsole', line));
@@ -1626,7 +1583,7 @@ function startPolling() {
 
         // WA swarm
         if (data.wa) {
-          renderSwarmNodes(data.wa.nodes || []);
+          drawQrGrid('waQrGrid', data.wa.nodes);
           if (data.wa.logs && data.wa.logs.length) {
             data.wa.logs.forEach(line => log('waConsole', line));
           }
@@ -1643,13 +1600,22 @@ function startPolling() {
           if (bc.running) {
             document.getElementById('btnBcRun').disabled  = true;
             document.getElementById('btnBcStop').disabled = false;
+          } else {
+            document.getElementById('btnBcRun').disabled  = false;
+            document.getElementById('btnBcStop').disabled = true;
           }
+          drawQrGrid('bcQrGrid', bc.nodes);
           if (bc.logs && bc.logs.length) {
             bc.logs.forEach(line => log('bcConsole', line));
           }
         }
       })
-      .catch(() => setVpsStatus('error'));
+      .catch(() => {
+        falhasDeConexao++;
+        if (falhasDeConexao >= 3) {
+          setVpsStatus('error');
+        }
+      });
   }, 3000);
 }
 </script>
