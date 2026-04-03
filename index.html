@@ -616,7 +616,7 @@
   .log-warn { color: var(--warn); }
   .log-sys { color: #7EB9FF; }
 
-  /* ─── MÓDULO QR CODE (INJETADO PARA MASCARAR COM O LAYOUT) ─── */
+  /* ─── MÓDULO QR CODE ─── */
   .qr-grid { display: flex; gap: 16px; margin-top: 10px; flex-wrap: wrap; }
   .qr-card { background: var(--inset); border: 1px solid var(--border-hot); border-radius: 8px; padding: 16px; text-align: center; width: 220px; }
   .qr-img { width: 180px; height: 180px; background: #fff; border-radius: 4px; margin: 10px auto; padding: 4px; }
@@ -1181,7 +1181,7 @@
 
 <script>
 // ============================================================
-//  CONFIG
+//  CONFIGURACAO GLOBAL (GITHUB PAGES READY)
 // ============================================================
 let SERVER_URL = '';
 let ACCESS_KEY  = '';
@@ -1354,7 +1354,7 @@ function toggleSwitch(id) {
 }
 
 // ============================================================
-//  MÓDULOS DE RENDERIZAÇÃO E QR CODE
+//  MÓDULOS DE RENDERIZAÇÃO DE QR CODE (NOVOS)
 // ============================================================
 function drawQrGrid(containerId, nodesDict) {
   const cont = document.getElementById(containerId);
